@@ -39,9 +39,28 @@ export function readCamera(map: MapLibreMap): Camera {
   });
 }
 
+const RECOVERY_DELAY_MS = 1000;
+const MAX_RECOVERY_ATTEMPTS = 5;
+
+function createEngine(element: HTMLDivElement, state: MapState): MapLibreMap {
+  const { camera, basemap } = state;
+  return new MapLibreMap({
+    container: element,
+    style: basemapStyle(basemap),
+    center: [camera.lng, camera.lat],
+    zoom: camera.zoom,
+    pitch: camera.pitch,
+    bearing: camera.bearing,
+    maxPitch: 85,
+    attributionControl: { compact: true },
+  });
+}
+
+// A lost WebGL context is recovered by rebuilding the map and overlay from the current URL state:
+// MapLibre's own restore leaves an empty canvas and deck.gl's canvas cannot be restored at all.
 export function useMapEngine(options: {
   container: RefObject<HTMLDivElement | null>;
-  initial: MapState;
+  getState: () => MapState;
   onCameraSettled: (camera: Camera) => void;
   onLayerError: (layerId: string, error: Error) => void;
 }): MapEngine & { overlay: RefObject<MapLibreOverlay | null> } {
@@ -51,25 +70,43 @@ export function useMapEngine(options: {
     status: "starting",
     basemapFailed: false,
   });
+  const [generation, setGeneration] = useState(0);
   const overlay = useRef<MapLibreOverlay | null>(null);
+  const attempts = useRef(0);
   const callbacks = useRef(options);
   callbacks.current = options;
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: generation is the rebuild trigger.
   useEffect(() => {
     const element = callbacks.current.container.current;
     if (!element) return;
     configureMapRuntime();
-    const { camera, projection, basemap } = callbacks.current.initial;
-    const map = new MapLibreMap({
-      container: element,
-      style: basemapStyle(basemap),
-      center: [camera.lng, camera.lat],
-      zoom: camera.zoom,
-      pitch: camera.pitch,
-      bearing: camera.bearing,
-      maxPitch: 85,
-      attributionControl: { compact: true },
-    });
+    let recoveryTimer: ReturnType<typeof setTimeout> | undefined;
+    const scheduleRebuild = () => {
+      if (recoveryTimer !== undefined || attempts.current >= MAX_RECOVERY_ATTEMPTS) return;
+      const delay = RECOVERY_DELAY_MS * 2 ** attempts.current;
+      attempts.current++;
+      recoveryTimer = setTimeout(() => setGeneration((value) => value + 1), delay);
+    };
+    const handleContextLost = (event: Event) => {
+      event.preventDefault();
+      setEngine((current) => ({ ...current, map: null, status: "gpu-lost" }));
+      scheduleRebuild();
+    };
+    element.addEventListener("webglcontextlost", handleContextLost, { capture: true });
+
+    const state = callbacks.current.getState();
+    let map: MapLibreMap;
+    try {
+      map = createEngine(element, state);
+    } catch {
+      setEngine((current) => ({ ...current, map: null, status: "gpu-lost" }));
+      scheduleRebuild();
+      return () => {
+        clearTimeout(recoveryTimer);
+        element.removeEventListener("webglcontextlost", handleContextLost, { capture: true });
+      };
+    }
     const deck = new MapLibreOverlay({
       interleaved: false,
       layers: [],
@@ -80,10 +117,13 @@ export function useMapEngine(options: {
     map.addControl(deck);
     overlay.current = deck;
 
-    map.on("style.load", () => map.setProjection({ type: projection }));
-    map.once("load", () =>
-      setEngine((current) => ({ ...current, map, status: "ready", viewport: readViewport(map) })),
+    map.on("style.load", () =>
+      map.setProjection({ type: callbacks.current.getState().projection }),
     );
+    map.once("load", () => {
+      attempts.current = 0;
+      setEngine((current) => ({ ...current, map, status: "ready", viewport: readViewport(map) }));
+    });
     map.once("idle", () => performance.mark("meridian:first-idle"));
     map.on("moveend", () => {
       setEngine((current) => ({ ...current, viewport: readViewport(map) }));
@@ -98,14 +138,14 @@ export function useMapEngine(options: {
         setEngine((current) => ({ ...current, basemapFailed: true }));
       }
     });
-    map.on("webglcontextlost", () => setEngine((current) => ({ ...current, status: "gpu-lost" })));
-    map.on("webglcontextrestored", () => setEngine((current) => ({ ...current, status: "ready" })));
 
     return () => {
+      clearTimeout(recoveryTimer);
+      element.removeEventListener("webglcontextlost", handleContextLost, { capture: true });
       overlay.current = null;
       map.remove();
     };
-  }, []);
+  }, [generation]);
 
   return { ...engine, overlay };
 }

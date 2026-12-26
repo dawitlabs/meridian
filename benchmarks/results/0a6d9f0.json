@@ -1,0 +1,178 @@
+{
+  "commit": "0a6d9f0",
+  "renderer": "ANGLE (Intel, Mesa Intel(R) HD Graphics 520 (SKL GT2), OpenGL ES 3.2)",
+  "cores": 4,
+  "repetitions": 5,
+  "results": [
+    {
+      "scenario": "country-mercator",
+      "panFps": {
+        "median": 30.7,
+        "min": 28.8,
+        "max": 39.2
+      },
+      "mainThreadBusy": {
+        "median": 1,
+        "min": 1,
+        "max": 1
+      },
+      "loadAverage": {
+        "median": 11.2,
+        "min": 10,
+        "max": 12.6
+      },
+      "firstIdleMs": {
+        "median": 5383,
+        "min": 4185,
+        "max": 6848
+      },
+      "jsHeapMb": {
+        "median": 29.1,
+        "min": 25.5,
+        "max": 34.8
+      },
+      "requests": {
+        "median": 33,
+        "min": 33,
+        "max": 33
+      },
+      "verdict": "contended"
+    },
+    {
+      "scenario": "addis-r8-pitched",
+      "panFps": {
+        "median": 24.2,
+        "min": 20.8,
+        "max": 36.5
+      },
+      "mainThreadBusy": {
+        "median": 1,
+        "min": 1,
+        "max": 1
+      },
+      "loadAverage": {
+        "median": 12.6,
+        "min": 11.9,
+        "max": 13
+      },
+      "firstIdleMs": {
+        "median": 4679,
+        "min": 3860,
+        "max": 5890
+      },
+      "jsHeapMb": {
+        "median": 62.1,
+        "min": 51,
+        "max": 68.9
+      },
+      "requests": {
+        "median": 50,
+        "min": 50,
+        "max": 50
+      },
+      "verdict": "contended"
+    },
+    {
+      "scenario": "globe",
+      "panFps": {
+        "median": 41.8,
+        "min": 31.2,
+        "max": 57.3
+      },
+      "mainThreadBusy": {
+        "median": 1,
+        "min": 1,
+        "max": 1
+      },
+      "loadAverage": {
+        "median": 12.7,
+        "min": 11.7,
+        "max": 13.3
+      },
+      "firstIdleMs": {
+        "median": 5918,
+        "min": 5616,
+        "max": 8137
+      },
+      "jsHeapMb": {
+        "median": 35.1,
+        "min": 28.2,
+        "max": 39.5
+      },
+      "requests": {
+        "median": 29,
+        "min": 29,
+        "max": 29
+      },
+      "verdict": "contended"
+    },
+    {
+      "scenario": "country-basemap-only",
+      "panFps": {
+        "median": 49.3,
+        "min": 35.5,
+        "max": 56.1
+      },
+      "mainThreadBusy": {
+        "median": 1,
+        "min": 0.9,
+        "max": 1
+      },
+      "loadAverage": {
+        "median": 13.1,
+        "min": 12,
+        "max": 13.4
+      },
+      "firstIdleMs": {
+        "median": 3967,
+        "min": 2859,
+        "max": 4942
+      },
+      "jsHeapMb": {
+        "median": 30.9,
+        "min": 24,
+        "max": 33.3
+      },
+      "requests": {
+        "median": 31,
+        "min": 31,
+        "max": 31
+      },
+      "verdict": "contended"
+    },
+    {
+      "scenario": "addis-basemap-only",
+      "panFps": {
+        "median": 44.7,
+        "min": 41.3,
+        "max": 50.6
+      },
+      "mainThreadBusy": {
+        "median": 1,
+        "min": 1,
+        "max": 1
+      },
+      "loadAverage": {
+        "median": 13.8,
+        "min": 12.3,
+        "max": 15
+      },
+      "firstIdleMs": {
+        "median": 3182,
+        "min": 2293,
+        "max": 3952
+      },
+      "jsHeapMb": {
+        "median": 28.3,
+        "min": 27.2,
+        "max": 34
+      },
+      "requests": {
+        "median": 48,
+        "min": 48,
+        "max": 48
+      },
+      "verdict": "contended"
+    }
+  ]
+}

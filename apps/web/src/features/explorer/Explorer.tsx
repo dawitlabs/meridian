@@ -13,6 +13,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { earthquakeLayer } from "../layers/earthquakes";
 import { populationLayer } from "../layers/population";
 import { useEarthquakes, usePopulation } from "../layers/useLayerData";
+import { useAdaptiveQuality } from "../map/adaptiveQuality";
 import { basemapStyle } from "../map/basemap";
 import { readCamera, useMapEngine } from "../map/useMapEngine";
 import { DevPanel } from "./DevPanel";
@@ -33,6 +34,8 @@ export function Explorer({ state }: { state: MapState }) {
   const navigate = useNavigate();
   const router = useRouter();
   const container = useRef<HTMLDivElement>(null);
+  const latestState = useRef(state);
+  latestState.current = state;
   // The router re-stringifies search through encodeMapState, so only the raw browser URL shows what was typed.
   const [initialIssues] = useState<UrlIssue[]>(() => decodeMapState(window.location.search).issues);
   const [renderErrors, setRenderErrors] = useState<Partial<Record<string, string>>>({});
@@ -46,7 +49,7 @@ export function Explorer({ state }: { state: MapState }) {
 
   const engine = useMapEngine({
     container,
-    initial: state,
+    getState: () => latestState.current,
     onCameraSettled: (camera) => update((current) => ({ ...current, camera }), { replace: true }),
     onLayerError: (layerId, error) =>
       setRenderErrors((current) => ({ ...current, [layerId]: error.message })),
@@ -81,7 +84,15 @@ export function Explorer({ state }: { state: MapState }) {
   const population = usePopulation(engine.viewport, populationState?.visible === true);
   const earthquakes = useEarthquakes(earthquakeState?.visible === true);
 
+  useAdaptiveQuality(engine.map, engine.overlay);
+
+  useEffect(() => {
+    if (engine.map) setRenderErrors({});
+  }, [engine.map]);
+
+  // deck.gl layer instances hold GPU objects, so a rebuilt engine gets fresh instances.
   const layers = useMemo(() => {
+    if (!engine.map) return [];
     const ordered: Layer[] = [];
     for (const entry of state.layers) {
       if (renderErrors[entry.id]) continue;
@@ -92,11 +103,12 @@ export function Explorer({ state }: { state: MapState }) {
       }
     }
     return ordered;
-  }, [state.layers, renderErrors, population.data, population.max, earthquakes.data]);
+  }, [engine.map, state.layers, renderErrors, population.data, population.max, earthquakes.data]);
 
   useEffect(() => {
+    if (!engine.map) return;
     engine.overlay.current?.setProps({ layers });
-  }, [engine.overlay, layers]);
+  }, [engine.map, engine.overlay, layers]);
 
   return (
     <main className="relative h-dvh w-full overflow-hidden">

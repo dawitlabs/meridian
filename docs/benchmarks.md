@@ -35,3 +35,30 @@ Bundle: app chunk 150.7 KB gzip (within budget), MapLibre chunk 260.9 KB, deck.g
 - Pan FPS misses the budget in the pitched view, but the pitched view runs at about 45 FPS with **no** deck.gl layers at all. That cost is MapLibre rendering the pitched basemap on this GPU, not the data layers.
 - Run-to-run variance is up to 9 FPS on this machine, and a basemap-only run came out slower than a run with layers. Single runs cannot gate a budget. Next step: median of 5 runs per scenario, on a quiet machine, before any budget is enforced in a script.
 - Tile latency is not reported here: the resource filter mixed local PMTiles range requests with remote glyph fetches. It needs separate buckets per origin.
+
+## 2026-12-26, branch feat/performance-resilience: harness v2
+
+The harness now runs every scenario 5 times and reports median, minimum and maximum. For each run it also records main-thread busy time during the pan (CDP `TaskDuration`) and the system load average, then gives a verdict:
+
+- `contended`: the load average is above 1.5 times the core count, so other processes interfered and the numbers cannot be judged.
+- `gpu-bound`: frame rate under budget while the main thread is mostly idle.
+- `cpu-bound`: frame rate under budget with a busy main thread.
+- `within-budget`: 50 FPS or more.
+
+**Run result: every scenario `contended`.** The load average was 11 to 14 on 4 logical CPUs, caused by another project's test suite running on the same machine. Median pan FPS was 31 (country), 24 (pitched r8), 42 (globe), 49 and 45 (basemap only). These numbers do not count against the budgets. They also cannot show the cost of switching H3 to `highPrecision: true` (D-019). Re-run on a quiet machine.
+
+## Soak test: no leak found
+
+`bun benchmarks/soak.ts` cycles through 4 views 60 times (1.5 s each) and samples every 10 cycles, after a forced garbage collection.
+
+| Cycle | JS heap | GPU process RSS |
+| ----- | ------- | --------------- |
+| 0     | 15 MB   | 139 MB          |
+| 10    | 41 MB   | 200 MB          |
+| 20    | 28 MB   | 175 MB          |
+| 30    | 42 MB   | 176 MB          |
+| 40    | 28 MB   | 182 MB          |
+| 50    | 44 MB   | 184 MB          |
+| 60    | 29 MB   | 183 MB          |
+
+The heap alternates between two cache states without growing. GPU process memory rises once while caches warm up, then stays flat.
