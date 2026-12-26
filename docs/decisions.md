@@ -108,3 +108,8 @@ Each record: context, decision, consequences. Superseded records stay, marked as
   - World labels are hidden inside regional coverage with a `within` filter, so places are never labelled twice. Protomaps mixes legacy and expression filters, so legacy ones are converted with the style-spec's `convertFilter` first.
   - The population pipeline validates cells against the dataset's own coverage, not a global constant.
 - **Consequences:** `@maplibre/maplibre-gl-style-spec` 27.7.0 becomes a direct dependency, at the version MapLibre already installs.
+
+## D-017 CI scope (2026-12-26)
+
+- **Decision:** GitHub Actions runs `bun run check` on every pull request and on `main`: Biome, every type check, unit tests, and the PostGIS integration tests through Testcontainers. Actions are pinned to commit SHAs.
+- **Not in CI yet:** the browser suite and the benchmarks. They need the basemap and population builds, which come from Protomaps daily builds that expire after a week. They join CI once pinned extracts are mirrored to durable object storage. Frame-rate budgets stay local-only regardless (D-012).
