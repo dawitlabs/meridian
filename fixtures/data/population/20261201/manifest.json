@@ -1,0 +1,182 @@
+{
+  "datasetId": "kontur-population-et",
+  "version": "20261201",
+  "totalPopulation": 135472051,
+  "maxCellPopulation": {
+    "4": 3370743,
+    "5": 2907111,
+    "6": 869049,
+    "7": 221367,
+    "8": 32930
+  },
+  "levels": [
+    {
+      "resolution": 4,
+      "partitionResolution": null,
+      "files": [
+        {
+          "path": "r4.bin",
+          "cells": 743,
+          "bytes": 8928,
+          "sha256": "1aa4fe2c8d762ce43a0b0d72a6211b1fb3f827691b87298cf5b569f30b32b12a"
+        }
+      ]
+    },
+    {
+      "resolution": 5,
+      "partitionResolution": null,
+      "files": [
+        {
+          "path": "r5.bin",
+          "cells": 4520,
+          "bytes": 54252,
+          "sha256": "147cd86e0b817bc16b2172dc6536df5da728a0fc6fb45fbc6bf2aca34cf980ed"
+        }
+      ]
+    },
+    {
+      "resolution": 6,
+      "partitionResolution": null,
+      "files": [
+        {
+          "path": "r6.bin",
+          "cells": 23283,
+          "bytes": 279408,
+          "sha256": "e7ffd6263cb6851886c5e060a470bfcd7e2801d2316521de6d58477183461fbe"
+        }
+      ]
+    },
+    {
+      "resolution": 7,
+      "partitionResolution": 3,
+      "files": [
+        {
+          "path": "r7/835298fffffffff.bin",
+          "cells": 1889,
+          "bytes": 22680,
+          "sha256": "1c847170d3562c6e16d6f80b121798634761086f21d1107cf7558798399d3af2"
+        },
+        {
+          "path": "r7/835299fffffffff.bin",
+          "cells": 2139,
+          "bytes": 25680,
+          "sha256": "2d23a0154fd183a3ce12fa4f3b0f32d34182cf9a3f984d9f43619ac1a2b05945"
+        },
+        {
+          "path": "r7/83529afffffffff.bin",
+          "cells": 1985,
+          "bytes": 23832,
+          "sha256": "95d736d68711cd56286f757e295c9d3349064525936bb97682f2c4f9fa72f7f5"
+        },
+        {
+          "path": "r7/83529bfffffffff.bin",
+          "cells": 2353,
+          "bytes": 28248,
+          "sha256": "9943aefdbdcbfd20f183d58e3b13eb9ddcd5f62780589d52f11825fd6bbd00f5"
+        },
+        {
+          "path": "r7/836a69fffffffff.bin",
+          "cells": 2280,
+          "bytes": 27372,
+          "sha256": "9c94ef34ddcd16b00123dc978fb1c47069431efdde286c35c521c99f4fa88397"
+        },
+        {
+          "path": "r7/837ac8fffffffff.bin",
+          "cells": 2102,
+          "bytes": 25236,
+          "sha256": "96b3e6049d8645a91ac56c5129e05766ccbe28c02c345120ddfc8df4ad631277"
+        },
+        {
+          "path": "r7/837ac9fffffffff.bin",
+          "cells": 2210,
+          "bytes": 26532,
+          "sha256": "9cc5de0c9c3a79323bfb740ca055834365a8908d8ef83bd2f0997c6e220a607e"
+        },
+        {
+          "path": "r7/837acafffffffff.bin",
+          "cells": 2247,
+          "bytes": 26976,
+          "sha256": "7a065515f50284a2b68bf26c24c1f83d3898f11a484ecdce12d6a010fdb29abe"
+        },
+        {
+          "path": "r7/837acbfffffffff.bin",
+          "cells": 2393,
+          "bytes": 28728,
+          "sha256": "7e97e0c14bc244c458b703726c89b8d7205b004861ee72b785bf9fd10d892a0b"
+        },
+        {
+          "path": "r7/837ad9fffffffff.bin",
+          "cells": 1214,
+          "bytes": 14580,
+          "sha256": "9acf17708bdf9a28cf11516e30bc1ecebcdc8f4366663eed7d605f81a386bb57"
+        }
+      ]
+    },
+    {
+      "resolution": 8,
+      "partitionResolution": 3,
+      "files": [
+        {
+          "path": "r8/835298fffffffff.bin",
+          "cells": 8657,
+          "bytes": 103896,
+          "sha256": "36ea186fdaf4809c54c8d57d213f003d7301b3a01ec5c89b14c75355e6ce7d71"
+        },
+        {
+          "path": "r8/835299fffffffff.bin",
+          "cells": 11761,
+          "bytes": 141144,
+          "sha256": "c27be7dbcb95304dafca9f1b8ed9e5b9c944734a489d8354e80c9a378ce80021"
+        },
+        {
+          "path": "r8/83529afffffffff.bin",
+          "cells": 10345,
+          "bytes": 124152,
+          "sha256": "0ce58627c6141110534106bed6102c5908e9e01496d74b80210825b35506f277"
+        },
+        {
+          "path": "r8/83529bfffffffff.bin",
+          "cells": 13416,
+          "bytes": 161004,
+          "sha256": "03164241a4297bf9441c2e84f77b5a8a4f0147c550f824a123a28a8f080f87eb"
+        },
+        {
+          "path": "r8/836a69fffffffff.bin",
+          "cells": 12750,
+          "bytes": 153012,
+          "sha256": "c0d2638a99e9712fe3adb26ca990c4996df722099c02d2ef5cc5580642f3c54c"
+        },
+        {
+          "path": "r8/837ac8fffffffff.bin",
+          "cells": 12591,
+          "bytes": 151104,
+          "sha256": "cf505c55082e5c848b22dab82972ce83cf05b9055af896ddad45dae35e618a9b"
+        },
+        {
+          "path": "r8/837ac9fffffffff.bin",
+          "cells": 13995,
+          "bytes": 167952,
+          "sha256": "cb938863f054adc42d190c059b47cc90de31238b0cd4021859c05d87f044ff0b"
+        },
+        {
+          "path": "r8/837acafffffffff.bin",
+          "cells": 12348,
+          "bytes": 148188,
+          "sha256": "31b4892af034c818c2c3fdbc3b607ea1f18ead9bc0003d93f0b68886d10a79ae"
+        },
+        {
+          "path": "r8/837acbfffffffff.bin",
+          "cells": 15043,
+          "bytes": 180528,
+          "sha256": "81ca7986ce986273d863973f1b9e2515ac48036211b018e0a9e258b4c014db75"
+        },
+        {
+          "path": "r8/837ad9fffffffff.bin",
+          "cells": 4725,
+          "bytes": 56712,
+          "sha256": "a95689f37d349383a07a60807db03a851b1e99d79ecfeb5f22c90b78051c7c64"
+        }
+      ]
+    }
+  ]
+}

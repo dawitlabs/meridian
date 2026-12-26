@@ -4,7 +4,7 @@ import { regionById } from "./region";
 export interface Dataset {
   id: string;
   title: string;
-  format: "h3-geopackage" | "geojson-feed" | "pmtiles-vector";
+  format: "h3-geopackage" | "geojson-feed" | "pmtiles-vector" | "basemap-assets";
   source: { name: string; url: string };
   licence: { name: string; url: string };
   attribution: string;
@@ -49,6 +49,26 @@ export const DATASETS = [
     lastUpdated: "2026-12-26",
     staleAfterDays: 90,
     sha256: "bb1bae4489371a89ab77b9d3287828305b8dcee446209309cd05bc4f1c0e3ebb",
+  },
+  {
+    id: "protomaps-basemap-assets",
+    title: "Basemap fonts (Noto Sans) and sprites",
+    format: "basemap-assets",
+    source: {
+      name: "protomaps/basemaps-assets",
+      url: "https://codeload.github.com/protomaps/basemaps-assets/tar.gz/028c18f713baecad011301ff7a69acc39bcc2ae7",
+    },
+    licence: {
+      name: "SIL OFL 1.1 (fonts), MIT (sprites, from tangrams/icons)",
+      url: "https://github.com/protomaps/basemaps-assets#license",
+    },
+    attribution: "Fonts: Noto Sans (OFL), icons: tangrams (MIT)",
+    coverage: "global",
+    maxZoom: null,
+    version: "028c18f",
+    lastUpdated: "2025-10-31",
+    staleAfterDays: 730,
+    sha256: "57e40e8c512bd8042d0a3a251f19d0d1c8523ad963c666c3c6643bada4dc92d0",
   },
   {
     id: "kontur-population-et",

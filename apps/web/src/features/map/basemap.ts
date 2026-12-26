@@ -1,6 +1,6 @@
 import { convertFilter } from "@maplibre/maplibre-gl-style-spec";
 import type { Basemap, BBox, Dataset } from "@meridian/contracts";
-import { basemapDatasets, pmtilesFileName } from "@meridian/contracts";
+import { basemapDatasets, datasetById, pmtilesFileName } from "@meridian/contracts";
 import { layers, namedFlavor } from "@protomaps/basemaps";
 import type {
   ExpressionSpecification,
@@ -9,7 +9,7 @@ import type {
   StyleSpecification,
 } from "maplibre-gl";
 
-const ASSETS = "https://protomaps.github.io/basemaps-assets";
+const ASSETS_VERSION = datasetById("protomaps-basemap-assets").version;
 
 export const WORLD_SOURCE_ID = "basemap-world";
 
@@ -69,8 +69,8 @@ export function basemapStyle(basemap: Basemap): StyleSpecification {
   );
   return {
     version: 8,
-    glyphs: `${ASSETS}/fonts/{fontstack}/{range}.pbf`,
-    sprite: `${ASSETS}/sprites/v4/${basemap}`,
+    glyphs: `${location.origin}/basemap-assets/${ASSETS_VERSION}/fonts/{fontstack}/{range}.pbf`,
+    sprite: `${location.origin}/basemap-assets/${ASSETS_VERSION}/sprites/v4/${basemap}`,
     sources: {
       [WORLD_SOURCE_ID]: vectorSource(world),
       ...Object.fromEntries(regional.map((dataset) => [sourceId(dataset), vectorSource(dataset)])),
