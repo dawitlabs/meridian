@@ -1,0 +1,22 @@
+{
+  "name": "meridian",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "lint": "biome check .",
+    "typecheck": "tsc --noEmit -p packages/contracts",
+    "test": "vitest run",
+    "check": "biome check . && tsc --noEmit -p packages/contracts && vitest run"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "fast-check": "5.0.1",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}
