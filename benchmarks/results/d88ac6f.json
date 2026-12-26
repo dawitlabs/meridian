@@ -1,0 +1,57 @@
+{
+  "commit": "d88ac6f",
+  "renderer": "ANGLE (Intel, Mesa Intel(R) HD Graphics 520 (SKL GT2), OpenGL ES 3.2)",
+  "viewport": "1440x900",
+  "results": [
+    {
+      "scenario": "country-mercator",
+      "firstIdleMs": 3546,
+      "panFps": 56.3,
+      "jsHeapMb": 31.3,
+      "requests": 25,
+      "transferKb": 182,
+      "tileLatencyP50Ms": 427,
+      "tileLatencyP95Ms": 893
+    },
+    {
+      "scenario": "addis-r8-pitched",
+      "firstIdleMs": 1881,
+      "panFps": 45.2,
+      "jsHeapMb": 38.1,
+      "requests": 32,
+      "transferKb": 228,
+      "tileLatencyP50Ms": 29,
+      "tileLatencyP95Ms": 93
+    },
+    {
+      "scenario": "globe",
+      "firstIdleMs": 3338,
+      "panFps": 59.1,
+      "jsHeapMb": 26.5,
+      "requests": 16,
+      "transferKb": 142,
+      "tileLatencyP50Ms": 13,
+      "tileLatencyP95Ms": 248
+    },
+    {
+      "scenario": "country-basemap-only",
+      "firstIdleMs": 2116,
+      "panFps": 45.1,
+      "jsHeapMb": 22.6,
+      "requests": 23,
+      "transferKb": 92,
+      "tileLatencyP50Ms": 27,
+      "tileLatencyP95Ms": 38
+    },
+    {
+      "scenario": "addis-basemap-only",
+      "firstIdleMs": 3569,
+      "panFps": 44.8,
+      "jsHeapMb": 22,
+      "requests": 30,
+      "transferKb": 124,
+      "tileLatencyP50Ms": 71,
+      "tileLatencyP95Ms": 184
+    }
+  ]
+}

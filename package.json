@@ -9,9 +9,11 @@
   ],
   "scripts": {
     "lint": "biome check .",
-    "typecheck": "tsc --noEmit -p packages/contracts && tsc --noEmit -p packages/pipeline",
+    "typecheck": "tsc --noEmit -p packages/contracts && tsc --noEmit -p packages/pipeline && tsc --noEmit -p apps/web && tsc --noEmit -p tsconfig.tools.json",
     "test": "vitest run",
-    "check": "biome check . && tsc --noEmit -p packages/contracts && tsc --noEmit -p packages/pipeline && vitest run"
+    "check": "biome check . && tsc --noEmit -p packages/contracts && tsc --noEmit -p packages/pipeline && tsc --noEmit -p apps/web && tsc --noEmit -p tsconfig.tools.json && vitest run",
+    "e2e": "playwright test",
+    "bench": "bun benchmarks/run.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",

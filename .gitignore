@@ -6,3 +6,5 @@ coverage/
 !.env.example
 data/raw/
 data/build/
+test-results/
+playwright-report/

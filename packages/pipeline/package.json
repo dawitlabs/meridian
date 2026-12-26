@@ -4,7 +4,8 @@
   "type": "module",
   "license": "Apache-2.0",
   "scripts": {
-    "population": "bun src/population/build.ts"
+    "population": "bun src/population/build.ts",
+    "basemap": "bun src/basemap/install.ts"
   },
   "dependencies": {
     "@meridian/contracts": "workspace:*",

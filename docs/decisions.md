@@ -57,3 +57,35 @@ Each record: context, decision, consequences. Superseded records stay, marked as
 
 - **Context:** in fast-check 5, `fc.assert` returns `Promise<void>`. Unawaited, a failing property surfaced as an unhandled rejection while Vitest reported the test as passed. A mutation test caught this.
 - **Decision:** every property test is `async` and awaits `fc.assert`. Biome's `nursery/noFloatingPromises` is enabled as an error to enforce it.
+
+## D-009 deck.gl 9.4.x, not 10.0 (2026-12-26)
+
+- **Context:** deck.gl 10.0.0 was published on 2026-12-25, one day before this decision. 9.4.3 (2026-12-22) declares `maplibre-gl ^4.5.1 || ^5 || ^6`.
+- **Decision:** pin deck.gl 9.4.3. Revisit 10.x after its first patch releases, with the globe spike re-run as the acceptance test.
+
+## D-010 MapLibre 6 worker URL (2026-12-26)
+
+- **Context:** MapLibre 6 ships its worker as a sibling file, `dist/maplibre-gl-worker.mjs`. Vite's dependency pre-bundling moves the library into `.vite/deps` without that file, so the worker 404s and the map never reaches `load`. It fails silently in the UI and shows only as "Worker failed to load" in the console.
+- **Decision:** import the worker with `?url` and call `setWorkerUrl()` before the first map is created. The worker file is self-contained (no imports), so a URL is enough in both dev and build.
+
+## D-011 Globe spike result (2026-12-26)
+
+- **Tested:** MapLibre 6.23.1 globe with deck.gl 9.4.3 `MapLibreOverlay` (non-interleaved), an H3HexagonLayer and a ScatterplotLayer, on an Intel HD 520.
+- **Result:** both layers project correctly onto the globe and render without errors. Pan holds about 59 FPS at r4. TextLayer and IconLayer were not tested, since Phase 1 does not use them.
+- **Gap:** the regional basemap extract only holds tiles around Ethiopia's bounding box, so the rest of the globe is grey. Worldwide coverage needs a low-zoom planet basemap (z0-6) beside the regional high-zoom extract.
+- **Decision:** globe is kept for Phase 1, with interleaving off.
+
+## D-012 Real GPU in headless tests (2026-12-26)
+
+- **Context:** headless Chromium renders with SwiftShader. One map drag took 6 to 11 s, which timed out browser tests and made frame rates meaningless.
+- **Decision:** locally, Playwright and the benchmark harness launch Chromium with `--use-angle=gl --ignore-gpu-blocklist`, which reaches the real GPU. CI keeps SwiftShader: functional tests stay valid there, while frame-rate budgets are measured locally only.
+
+## D-013 Raw browser URL for canonicalisation (2026-12-26)
+
+- **Context:** TanStack Router's `location.searchStr` is produced by our own `stringifySearch`, so it always looks canonical. It also hid malformed-URL issues from the notice.
+- **Decision:** issues are decoded from `window.location.search` once at mount. When the raw URL differs from the canonical encoding, it is rewritten with `router.history.replace`, because the router skips a navigation whose search object is deep-equal to the current one.
+
+## D-014 Population pyramid as static H3 binaries (2026-12-26)
+
+- **Decision:** the population layer is served as static files, not tiles. Resolutions 4-6 are single files (9 KB to 279 KB). Resolutions 7-8 are partitioned by res-3 parent, 126 files each, the largest 181 KB. The client picks a resolution from the zoom, fetches only the partitions around the viewport (capped at 24), and cancels outdated requests through TanStack Query's abort signal.
+- **Why:** the Kontur release already carries H3 ids, so no geometry needs serving, and immutable files cache forever on any CDN. PostGIS and Martin are kept for data that needs queries.
