@@ -1,4 +1,6 @@
+import { gridDisk, latLngToCell, polygonToCells } from "h3-js";
 import { z } from "zod";
+import type { BBox } from "./geo";
 
 export const POPULATION_RESOLUTIONS = [4, 5, 6, 7, 8] as const;
 export const POPULATION_SOURCE_RESOLUTION = 8;
@@ -49,3 +51,28 @@ export const populationManifestSchema = z.object({
 });
 
 export type PopulationManifest = z.infer<typeof populationManifestSchema>;
+
+// polygonToCells keeps only cells whose centre lies inside the box, and a res-3 cell (~12,000 km2)
+// is far larger than a zoomed-in viewport, so the corners and centre are added explicitly.
+export function partitionsForBBox(bbox: BBox, ring = 1): Set<string> {
+  const [west, south, east, north] = bbox;
+  const polygon = [
+    [south, west],
+    [south, east],
+    [north, east],
+    [north, west],
+    [south, west],
+  ];
+  const points: [number, number][] = [
+    [south, west],
+    [south, east],
+    [north, east],
+    [north, west],
+    [(south + north) / 2, (west + east) / 2],
+  ];
+  const seeds = new Set([
+    ...polygonToCells(polygon, POPULATION_PARTITION_RESOLUTION),
+    ...points.map(([lat, lng]) => latLngToCell(lat, lng, POPULATION_PARTITION_RESOLUTION)),
+  ]);
+  return new Set([...seeds].flatMap((cell) => gridDisk(cell, ring)));
+}

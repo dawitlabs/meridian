@@ -61,6 +61,7 @@
     "packages/contracts": {
       "name": "@meridian/contracts",
       "dependencies": {
+        "h3-js": "4.5.0",
         "zod": "4.6.7",
       },
     },

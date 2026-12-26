@@ -135,3 +135,16 @@ Each record: context, decision, consequences. Superseded records stay, marked as
 
 - **Context:** basemap glyphs and sprites load from `protomaps.github.io`. A browser test failed with `net::ERR_NETWORK_CHANGED` while those requests were in flight, and in production, labels would vanish whenever that host is slow or down.
 - **Decision:** mirror the glyph ranges and sprites the styles actually use (Noto Sans Regular, Medium and Italic, plus the light and dark sprites) into `data/build/basemap-assets`, pinned by checksum like every other dataset, and serve them same-origin. Measure the download size first.
+
+## D-021 Deterministic browser fixtures in CI (2026-12-26)
+
+- **Decision:** `fixtures/data` holds a 7 MB slice of every dataset, with the registry's own file names, so the app loads it unchanged. CI builds the app with `MERIDIAN_DATA_DIR=../../fixtures/data` and runs the whole browser suite on SwiftShader. The fixture builder records exactly which glyph ranges the suite needs.
+- **Found while building it:** `polygonToCells` only returns cells whose centre lies inside the box. A zoomed-in viewport is much smaller than a res-3 partition, so the population layer loaded nothing at high zoom. `partitionsForBBox` in contracts now adds the cells under the corners and the centre. Its test fails against the old logic.
+
+D-020 (self-hosted fonts and sprites) is resolved: they are a pinned, checksummed dataset (`protomaps-basemap-assets`, commit 028c18f, 6.4 MB) served same-origin.
+
+## D-022 Durable dataset storage (2026-12-26, proposed)
+
+- **Problem:** Protomaps daily builds are deleted after a week, so a pinned basemap cannot be fetched again, and production needs the large files (328 MB and up) served with HTTP range requests.
+- **Proposal:** an S3-compatible bucket (Cloudflare R2: no egress fees, range requests supported) holding immutable objects at `datasets/<id>/<version>/<file>`, served behind a CDN. The registry gains a `mirror` URL per dataset, and `pipeline fetch` downloads by registry entry and verifies the SHA-256. Objects are never overwritten: a new version is a new path.
+- **Needs the owner:** which account hosts the bucket, and the public hostname.

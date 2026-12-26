@@ -3,12 +3,12 @@ import {
   datasetById,
   decodeH3Records,
   isPartitioned,
-  POPULATION_PARTITION_RESOLUTION,
   type PopulationManifest,
+  partitionsForBBox,
   populationFilePath,
   populationManifestSchema,
 } from "@meridian/contracts";
-import { gridDisk, polygonToCells, splitLongToH3Index } from "h3-js";
+import { splitLongToH3Index } from "h3-js";
 import type { Viewport } from "./viewport";
 
 export const POPULATION_BASE = `/population/${datasetById("kontur-population-et").version}`;
@@ -50,19 +50,6 @@ export async function fetchPopulationFile(
   }));
 }
 
-function visiblePartitions(viewport: Viewport): Set<string> {
-  const [west, south, east, north] = viewport.bounds;
-  const ring = [
-    [south, west],
-    [south, east],
-    [north, east],
-    [north, west],
-    [south, west],
-  ];
-  const centres = polygonToCells(ring, POPULATION_PARTITION_RESOLUTION);
-  return new Set(centres.flatMap((cell) => gridDisk(cell, 1)));
-}
-
 export function filesForView(
   manifest: PopulationManifest,
   resolution: number,
@@ -71,7 +58,7 @@ export function filesForView(
   const level = manifest.levels.find((candidate) => candidate.resolution === resolution);
   if (!level) return [];
   if (!isPartitioned(resolution)) return [populationFilePath(resolution)];
-  const wanted = visiblePartitions(viewport);
+  const wanted = partitionsForBBox(viewport.bounds);
   return level.files
     .map((file) => file.path)
     .filter((path) => wanted.has(path.slice(path.indexOf("/") + 1, -".bin".length)))
