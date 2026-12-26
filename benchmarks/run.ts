@@ -2,7 +2,7 @@ import { mkdir } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { chromium, type Page } from "@playwright/test";
 
-const BASE = process.env.MERIDIAN_URL ?? "http://127.0.0.1:5173";
+const BASE = process.env.MERIDIAN_URL ?? "http://127.0.0.1:4173";
 const ROOT = resolve(import.meta.dir, "..");
 const PAN_MS = 3000;
 

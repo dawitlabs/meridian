@@ -89,3 +89,12 @@ Each record: context, decision, consequences. Superseded records stay, marked as
 
 - **Decision:** the population layer is served as static files, not tiles. Resolutions 4-6 are single files (9 KB to 279 KB). Resolutions 7-8 are partitioned by res-3 parent, 126 files each, the largest 181 KB. The client picks a resolution from the zoom, fetches only the partitions around the viewport (capped at 24), and cancels outdated requests through TanStack Query's abort signal.
 - **Why:** the Kontur release already carries H3 ids, so no geometry needs serving, and immutable files cache forever on any CDN. PostGIS and Martin are kept for data that needs queries.
+
+## D-015 Snapshot API storage (2026-12-26)
+
+- **Decision:**
+  - `snapshots` table: random text id, unique SHA-256 of the canonical URL encoding, canonical state as `jsonb`, size, `expires_at` (null when pinned).
+  - Creation is one atomic upsert on the hash. A repeat share extends the expiry and keeps the same id (`201` when new, `200` when existing). Pinned rows are never touched by an upsert.
+  - Rate limits live in Postgres in hourly windows (`rate_limits`), keyed by HMAC(secret, day + client IP), until Valkey's adoption condition is met.
+  - Expired rows answer 410 for a 7-day grace, then an hourly job purges them.
+- **Rollback:** migration `0000_init` only creates tables. Its rollback is `DROP TABLE snapshots, rate_limits;`, which loses only share links.

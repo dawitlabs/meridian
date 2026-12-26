@@ -7,8 +7,7 @@
     "dev": "bun --watch src/server.ts",
     "start": "bun src/server.ts",
     "db:generate": "drizzle-kit generate",
-    "db:check": "drizzle-kit check",
-    "db:migrate": "bun src/db/migrate.ts"
+    "db:check": "drizzle-kit check"
   },
   "dependencies": {
     "@meridian/contracts": "workspace:*",

@@ -11,6 +11,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { Explorer } from "./features/explorer/Explorer";
 import { hasWebGL2 } from "./features/map/webgl";
+import { SnapshotRoute } from "./features/snapshots/SnapshotRoute";
 import "./styles.css";
 
 const rootRoute = createRootRoute({ component: Outlet });
@@ -34,8 +35,16 @@ const explorerRoute = createRoute({
   component: ExplorerRoute,
 });
 
+const snapshotRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/s/$id",
+  component: function SnapshotPage() {
+    return <SnapshotRoute id={snapshotRoute.useParams().id} />;
+  },
+});
+
 const router = createRouter({
-  routeTree: rootRoute.addChildren([explorerRoute]),
+  routeTree: rootRoute.addChildren([explorerRoute, snapshotRoute]),
   parseSearch: (searchStr) => decodeMapState(searchStr).state,
   stringifySearch: (search) => {
     const parsed = mapStateSchema.safeParse(search);

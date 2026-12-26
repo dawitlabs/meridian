@@ -1,6 +1,6 @@
 # Benchmarks
 
-`bun run bench` (or `MERIDIAN_URL=http://127.0.0.1:4173 bun run bench` against `vite preview`) drives headless Chromium through fixed scenarios. Results are written to `benchmarks/results/<commit>.json`. Always benchmark the production build: the Vite dev server serves unbundled modules and roughly doubles first idle.
+With `bun run --cwd apps/web preview` running, `bun run bench` drives headless Chromium through fixed scenarios. Results are written to `benchmarks/results/<commit>.json`. Always benchmark the production build: the Vite dev server serves unbundled modules and roughly doubles first idle.
 
 Headless Chromium renders with SwiftShader (software) by default, which makes frame rates meaningless. The harness passes `--use-angle=gl` so it reaches the real GPU, and records the renderer string with every run.
 

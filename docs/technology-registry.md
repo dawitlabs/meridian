@@ -7,15 +7,15 @@ Every technology in the master architecture, what it is for, and the measured co
 | Technology                    | Responsibility                | Adoption condition                                                 | Status    |
 | ----------------------------- | ----------------------------- | ------------------------------------------------------------------ | --------- |
 | TypeScript                    | Language                      | Always                                                             | Adopted   |
-| React                         | UI                            | Always                                                             | Phase 1   |
-| Vite                          | Dev server and build          | Always                                                             | Phase 1   |
-| TanStack Router               | Routing and URL state         | Always                                                             | Phase 1   |
-| TanStack Query                | Server state, cancellation    | Always                                                             | Phase 1   |
+| React                         | UI                            | Always                                                             | Adopted   |
+| Vite                          | Dev server and build          | Always                                                             | Adopted   |
+| TanStack Router               | Routing and URL state         | Always                                                             | Adopted   |
+| TanStack Query                | Server state, cancellation    | Always                                                             | Adopted   |
 | Zod                           | Boundary validation           | Always                                                             | Adopted   |
-| Tailwind CSS v4               | Styling                       | Always                                                             | Phase 1   |
+| Tailwind CSS v4               | Styling                       | Always                                                             | Adopted   |
 | Radix UI                      | Accessible primitives         | Chosen with the visual direction                                   | Phase 1   |
-| MapLibre GL JS                | Map engine, globe             | Always                                                             | Phase 1   |
-| deck.gl (`@deck.gl/maplibre`) | GPU data layers               | Always                                                             | Phase 1   |
+| MapLibre GL JS                | Map engine, globe             | Always                                                             | Adopted   |
+| deck.gl (`@deck.gl/maplibre`) | GPU data layers               | Always                                                             | Adopted   |
 | Turf.js                       | Client measurements           | Measure tools                                                      | Phase 1   |
 | Web Workers                   | Off-main-thread work          | Any task over 16 ms on the main thread                             | Phase 1   |
 | Comlink                       | Worker RPC                    | More than 3 worker message types                                   | Deferred  |
@@ -36,9 +36,9 @@ Every technology in the master architecture, what it is for, and the measured co
 
 | Technology                                                            | Responsibility             | Adoption condition                                                   | Status                  |
 | --------------------------------------------------------------------- | -------------------------- | -------------------------------------------------------------------- | ----------------------- |
-| PostgreSQL + PostGIS                                                  | Primary spatial store      | Always                                                               | Phase 1                 |
-| Drizzle ORM                                                           | Application queries        | Always; spatial SQL stays raw and parameterised                      | Phase 1                 |
-| H3                                                                    | Hexagonal index            | Population layer                                                     | Phase 1                 |
+| PostgreSQL + PostGIS                                                  | Primary spatial store      | Always                                                               | Adopted                 |
+| Drizzle ORM                                                           | Application queries        | Always; spatial SQL stays raw and parameterised                      | Adopted                 |
+| H3                                                                    | Hexagonal index            | Population layer                                                     | Adopted                 |
 | DuckDB Spatial                                                        | Analytical SQL over files  | Ingestion of GeoParquet or files over 1 GB                           | Deferred                |
 | GDAL / OGR                                                            | Format conversion, rasters | First dataset ingest                                                 | Phase 1 (install gated) |
 | GEOS / PROJ                                                           | Geometry, reprojection     | Via PostGIS and GDAL                                                 | Indirect                |
@@ -54,8 +54,8 @@ Every technology in the master architecture, what it is for, and the measured co
 
 | Technology                         | Responsibility                 | Adoption condition                           | Status                |
 | ---------------------------------- | ------------------------------ | -------------------------------------------- | --------------------- |
-| PMTiles                            | Tile archives                  | Basemap                                      | Phase 1               |
-| Protomaps basemaps                 | Vector basemap and styles      | Basemap                                      | Phase 1               |
+| PMTiles                            | Tile archives                  | Basemap                                      | Adopted               |
+| Protomaps basemaps                 | Vector basemap and styles      | Basemap                                      | Adopted               |
 | Martin                             | Tiles from PostGIS and PMTiles | First PostGIS-backed layer                   | Phase 1 (start gated) |
 | Planetiler                         | Generate tilesets              | A region the Protomaps build does not serve  | Deferred              |
 | Tippecanoe                         | Custom dataset tiles           | A static dataset over 50 MB of GeoJSON       | Deferred              |
@@ -82,7 +82,7 @@ Every technology in the master architecture, what it is for, and the measured co
 | Technology            | Responsibility             | Adoption condition                                                                      | Status   |
 | --------------------- | -------------------------- | --------------------------------------------------------------------------------------- | -------- |
 | Bun                   | Runtime, package manager   | Always                                                                                  | Adopted  |
-| Hono                  | HTTP API                   | Always                                                                                  | Phase 1  |
+| Hono                  | HTTP API                   | Always                                                                                  | Adopted  |
 | OpenAPI               | External API contract      | Generated from Zod when the API is public                                               | Phase 1  |
 | Python + FastAPI      | Scientific API             | The first Python processing endpoint                                                    | Deferred |
 | Rust                  | Hot paths                  | A profile shows a TS hot path over 30% of request time                                  | Deferred |
@@ -102,21 +102,21 @@ GeoJSON, MVT and PMTiles are adopted with Phase 1. GeoParquet, FlatGeobuf, GeoPa
 
 ## Operations and quality
 
-| Technology                                                    | Responsibility                  | Adoption condition                                                            | Status               |
-| ------------------------------------------------------------- | ------------------------------- | ----------------------------------------------------------------------------- | -------------------- |
-| Biome                                                         | Lint and format                 | Always                                                                        | Adopted              |
-| Vitest, fast-check                                            | Unit and property tests         | Always                                                                        | Adopted              |
-| Playwright, axe-core                                          | Browser and accessibility tests | First screen                                                                  | Phase 1              |
-| Testcontainers                                                | PostGIS integration tests       | First query                                                                   | Phase 1              |
-| GitHub Actions                                                | CI                              | Repository published                                                          | Phase 1 (repo gated) |
-| Docker, Docker Compose, Caddy                                 | Run and serve                   | Local PostGIS, then deploy                                                    | Phase 1              |
-| Sentry (or GlitchTip)                                         | Error tracking                  | First deploy                                                                  | Phase 1              |
-| k6                                                            | Load tests                      | Before the first public launch                                                | Deferred             |
-| Lighthouse, Spector.js                                        | Web perf, WebGL debugging       | Budget work                                                                   | Phase 1 (as tools)   |
-| Toxiproxy                                                     | Network fault injection         | Degraded-network tests need more than Playwright throttling                   | Deferred             |
-| pytest, Hypothesis                                            | Python tests                    | Python enters                                                                 | Deferred             |
-| OpenTelemetry, Prometheus, Grafana, Loki, Tempo, Alertmanager | Observability stack             | A second service, or an SLO to report                                         | Deferred             |
-| pgBackRest                                                    | Postgres backups                | Production holds data that cannot be regenerated (snapshots pinned by owners) | Deferred             |
-| Trivy, Cosign                                                 | Image scanning, signing         | Images published to a registry                                                | Deferred             |
-| Kubernetes / K3s, Helm, Argo CD                               | Orchestration, GitOps           | More than one node                                                            | Deferred             |
-| OpenTofu, Ansible                                             | Infrastructure as code          | More than one server                                                          | Deferred             |
+| Technology                                                    | Responsibility                  | Adoption condition                                                            | Status                                           |
+| ------------------------------------------------------------- | ------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------ |
+| Biome                                                         | Lint and format                 | Always                                                                        | Adopted                                          |
+| Vitest, fast-check                                            | Unit and property tests         | Always                                                                        | Adopted                                          |
+| Playwright, axe-core                                          | Browser and accessibility tests | First screen                                                                  | Adopted (Playwright); axe with the first real UI |
+| Testcontainers                                                | PostGIS integration tests       | First query                                                                   | Adopted                                          |
+| GitHub Actions                                                | CI                              | Repository published                                                          | Phase 1 (repo gated)                             |
+| Docker, Docker Compose, Caddy                                 | Run and serve                   | Local PostGIS, then deploy                                                    | Phase 1                                          |
+| Sentry (or GlitchTip)                                         | Error tracking                  | First deploy                                                                  | Phase 1                                          |
+| k6                                                            | Load tests                      | Before the first public launch                                                | Deferred                                         |
+| Lighthouse, Spector.js                                        | Web perf, WebGL debugging       | Budget work                                                                   | Phase 1 (as tools)                               |
+| Toxiproxy                                                     | Network fault injection         | Degraded-network tests need more than Playwright throttling                   | Deferred                                         |
+| pytest, Hypothesis                                            | Python tests                    | Python enters                                                                 | Deferred                                         |
+| OpenTelemetry, Prometheus, Grafana, Loki, Tempo, Alertmanager | Observability stack             | A second service, or an SLO to report                                         | Deferred                                         |
+| pgBackRest                                                    | Postgres backups                | Production holds data that cannot be regenerated (snapshots pinned by owners) | Deferred                                         |
+| Trivy, Cosign                                                 | Image scanning, signing         | Images published to a registry                                                | Deferred                                         |
+| Kubernetes / K3s, Helm, Argo CD                               | Orchestration, GitOps           | More than one node                                                            | Deferred                                         |
+| OpenTofu, Ansible                                             | Infrastructure as code          | More than one server                                                          | Deferred                                         |

@@ -5,8 +5,8 @@ import { defineConfig } from "vite";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   publicDir: "../../data/build",
-  server: { host: "127.0.0.1" },
-  preview: { host: "127.0.0.1" },
+  server: { host: "127.0.0.1", proxy: { "/api": "http://127.0.0.1:8787" } },
+  preview: { host: "127.0.0.1", proxy: { "/api": "http://127.0.0.1:8787" } },
   build: {
     rollupOptions: {
       output: {
