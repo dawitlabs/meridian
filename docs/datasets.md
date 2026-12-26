@@ -11,9 +11,11 @@ The source of truth is `packages/contracts/src/datasets.ts`. Every dataset recor
 
 ## Registered
 
-| Id                     | Licence       | Version   | Coverage | Size                   |
-| ---------------------- | ------------- | --------- | -------- | ---------------------- |
-| `kontur-population-et` | CC BY 4.0     | 20261201  | Ethiopia | 34 MB compressed       |
-| `usgs-earthquakes`     | Public domain | live feed | global   | under 1 MB per request |
+| Id                        | Licence       | Version      | Coverage | Size                   |
+| ------------------------- | ------------- | ------------ | -------- | ---------------------- |
+| `protomaps-basemap-world` | ODbL 1.0      | 20261226-z6  | global   | 45 MB                  |
+| `protomaps-basemap-et`    | ODbL 1.0      | 20261226-z14 | Ethiopia | 328 MB                 |
+| `kontur-population-et`    | CC BY 4.0     | 20261201     | Ethiopia | 34 MB compressed       |
+| `usgs-earthquakes`        | Public domain | live feed    | global   | under 1 MB per request |
 
-The Protomaps basemap extract is added when it is downloaded. Its size is measured first with `pmtiles extract --dry-run`.
+Basemap sizes were measured first with `pmtiles extract --dry-run`. Protomaps daily builds are only retained for a week, so pinned extracts must be mirrored to durable storage before CI can fetch them.

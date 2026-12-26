@@ -37,6 +37,7 @@
         "@deck.gl/layers": "9.4.3",
         "@deck.gl/maplibre": "9.4.3",
         "@deck.gl/mesh-layers": "9.4.3",
+        "@maplibre/maplibre-gl-style-spec": "27.7.0",
         "@meridian/contracts": "workspace:*",
         "@protomaps/basemaps": "5.7.2",
         "@tanstack/react-query": "5.108.10",

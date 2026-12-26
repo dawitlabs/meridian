@@ -2,6 +2,7 @@ import { Database } from "bun:sqlite";
 import { mkdir, rm } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import {
+  type BBox,
   DATASETS,
   type Dataset,
   encodeH3Records,
@@ -12,7 +13,6 @@ import {
   type PopulationManifest,
   populationFilePath,
   populationManifestSchema,
-  REGION,
 } from "@meridian/contracts";
 import { h3IndexToSplitLong } from "h3-js";
 import {
@@ -28,6 +28,11 @@ const MAX_REJECT_RATIO = 0.001;
 const CONSERVATION_TOLERANCE = 1e-9;
 const REPO_ROOT = resolve(import.meta.dir, "../../../..");
 const OUTPUT_ROOT = join(REPO_ROOT, "data/build/population");
+
+function coverageBBox(dataset: Dataset): BBox {
+  if (dataset.coverage === "global") throw new Error(`${dataset.id} needs a bounded coverage`);
+  return dataset.coverage;
+}
 
 function requireDataset(): Dataset {
   const dataset = DATASETS.find((entry) => entry.id === "kontur-population-et");
@@ -96,7 +101,7 @@ async function main(): Promise<void> {
   const source = readSource(input);
   const validation = validateCells(source, {
     resolution: POPULATION_SOURCE_RESOLUTION,
-    bbox: REGION.bbox,
+    bbox: coverageBBox(dataset),
   });
   const rejectedTotal = sum(Object.values(validation.rejected));
   console.log(

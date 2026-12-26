@@ -66,7 +66,7 @@ test("a failing population source leaves the map and other layers working", asyn
 });
 
 test("corrupt population bytes fail that layer only", async ({ page }) => {
-  await page.route("**/population/20261201/**/*.bin", (route) =>
+  await page.route("**/population/*/**/*.bin", (route) =>
     route.fulfill({ status: 200, body: Buffer.from("not a pyramid file") }),
   );
   await page.goto("/");
