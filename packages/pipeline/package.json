@@ -1,0 +1,16 @@
+{
+  "name": "@meridian/pipeline",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "scripts": {
+    "population": "bun src/population/build.ts"
+  },
+  "dependencies": {
+    "@meridian/contracts": "workspace:*",
+    "h3-js": "4.5.0"
+  },
+  "devDependencies": {
+    "fast-check": "5.0.1"
+  }
+}

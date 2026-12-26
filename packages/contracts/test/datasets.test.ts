@@ -9,6 +9,7 @@ describe("dataset registry", () => {
       expect(dataset.licence.url).toMatch(/^https:\/\//);
       expect(dataset.attribution.length).toBeGreaterThan(0);
       expect(dataset.coverage).toBeDefined();
+      if (dataset.version !== "live") expect(dataset.sha256).toMatch(/^[0-9a-f]{64}$/);
     }
   });
 
@@ -20,7 +21,7 @@ describe("dataset registry", () => {
 });
 
 describe("isStale", () => {
-  const [population, earthquakes] = DATASETS;
+  const [, population, earthquakes] = DATASETS;
 
   it("flags a dated dataset once its staleness budget has passed", () => {
     expect(isStale(population, new Date("2027-06-01T00:00:00Z"))).toBe(false);
