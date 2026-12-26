@@ -7,7 +7,7 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { Protocol } from "pmtiles";
 import { type RefObject, useEffect, useRef, useState } from "react";
 import { readViewport, type Viewport } from "../layers/viewport";
-import { BASEMAP_SOURCE_ID, basemapStyle } from "./basemap";
+import { BASEMAP_SOURCE_IDS, basemapStyle } from "./basemap";
 
 export type EngineStatus = "starting" | "ready" | "gpu-lost";
 
@@ -90,7 +90,11 @@ export function useMapEngine(options: {
       callbacks.current.onCameraSettled(readCamera(map));
     });
     map.on("error", (event) => {
-      if ("sourceId" in event && event.sourceId === BASEMAP_SOURCE_ID) {
+      if (
+        "sourceId" in event &&
+        typeof event.sourceId === "string" &&
+        BASEMAP_SOURCE_IDS.has(event.sourceId)
+      ) {
         setEngine((current) => ({ ...current, basemapFailed: true }));
       }
     });

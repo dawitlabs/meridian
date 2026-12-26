@@ -98,3 +98,18 @@ Each record: context, decision, consequences. Superseded records stay, marked as
   - Rate limits live in Postgres in hourly windows (`rate_limits`), keyed by HMAC(secret, day + client IP), until Valkey's adoption condition is met.
   - Expired rows answer 410 for a 7-day grace, then an hourly job purges them.
 - **Rollback:** migration `0000_init` only creates tables. Its rollback is `DROP TABLE snapshots, rate_limits;`, which loses only share links.
+
+## D-016 Worldwide by construction (2026-12-26)
+
+- **Context:** Meridian must serve worldwide coverage, even while the first datasets cover only Ethiopia.
+- **Decision:**
+  - Regions are a registry (`REGIONS`, `DEFAULT_REGION_ID`). Datasets are looked up by id, never by array position.
+  - The basemap is a stack: a global z0-6 extract (45 MB) is always present, and every regional extract (Ethiopia z14, 328 MB) draws on top of it. Adding a region means adding a registry entry and a file, with no code change.
+  - World labels are hidden inside regional coverage with a `within` filter, so places are never labelled twice. Protomaps mixes legacy and expression filters, so legacy ones are converted with the style-spec's `convertFilter` first.
+  - The population pipeline validates cells against the dataset's own coverage, not a global constant.
+- **Consequences:** `@maplibre/maplibre-gl-style-spec` 27.7.0 becomes a direct dependency, at the version MapLibre already installs.
+
+## D-017 CI scope (2026-12-26)
+
+- **Decision:** GitHub Actions runs `bun run check` on every pull request and on `main`: Biome, every type check, unit tests, and the PostGIS integration tests through Testcontainers. Actions are pinned to commit SHAs.
+- **Not in CI yet:** the browser suite and the benchmarks. They need the basemap and population builds, which come from Protomaps daily builds that expire after a week. They join CI once pinned extracts are mirrored to durable object storage. Frame-rate budgets stay local-only regardless (D-012).

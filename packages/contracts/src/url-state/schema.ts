@@ -11,7 +11,7 @@ import {
   wrapLongitude,
 } from "../geo";
 import { LAYER_IDS, LAYERS } from "../layers";
-import { REGION } from "../region";
+import { DEFAULT_REGION_ID, regionById } from "../region";
 
 export const URL_STATE_VERSION = 1;
 
@@ -56,7 +56,7 @@ export type Basemap = (typeof BASEMAPS)[number];
 export type MapState = z.infer<typeof mapStateSchema>;
 
 export const DEFAULT_MAP_STATE: MapState = {
-  camera: { ...REGION.initialCamera, pitch: 0, bearing: 0 },
+  camera: { ...regionById(DEFAULT_REGION_ID).initialCamera, pitch: 0, bearing: 0 },
   projection: "mercator",
   basemap: "light",
   layers: LAYERS.map((layer) => ({ id: layer.id, opacity: layer.defaultOpacity, visible: true })),

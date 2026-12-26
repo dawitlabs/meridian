@@ -1,5 +1,6 @@
 import { H3HexagonLayer } from "@deck.gl/geo-layers";
 import {
+  datasetById,
   decodeH3Records,
   isPartitioned,
   POPULATION_PARTITION_RESOLUTION,
@@ -10,7 +11,7 @@ import {
 import { gridDisk, polygonToCells, splitLongToH3Index } from "h3-js";
 import type { Viewport } from "./viewport";
 
-export const POPULATION_BASE = "/population/20261201";
+export const POPULATION_BASE = `/population/${datasetById("kontur-population-et").version}`;
 const MAX_FILES_PER_VIEW = 24;
 
 export interface PopulationCell {

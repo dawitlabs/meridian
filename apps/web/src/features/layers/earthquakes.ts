@@ -1,9 +1,9 @@
 import { ScatterplotLayer } from "@deck.gl/layers";
-import { DATASETS } from "@meridian/contracts";
+import { datasetById } from "@meridian/contracts";
 import { z } from "zod";
 import { LayerDataError } from "./population";
 
-const feedUrl = DATASETS[2].source.url;
+const feedUrl = datasetById("usgs-earthquakes").source.url;
 
 const featureSchema = z.object({
   id: z.string(),
