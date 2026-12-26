@@ -107,6 +107,7 @@ export function populationLayer(options: {
     getFillColor: (cell) => populationColor(cell.value, options.max),
     updateTriggers: { getFillColor: options.max },
     extruded: false,
+    highPrecision: true,
     stroked: false,
     pickable: true,
     opacity: options.opacity,

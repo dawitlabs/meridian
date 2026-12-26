@@ -113,3 +113,25 @@ Each record: context, decision, consequences. Superseded records stay, marked as
 
 - **Decision:** GitHub Actions runs `bun run check` on every pull request and on `main`: Biome, every type check, unit tests, and the PostGIS integration tests through Testcontainers. Actions are pinned to commit SHAs.
 - **Not in CI yet:** the browser suite and the benchmarks. They need the basemap and population builds, which come from Protomaps daily builds that expire after a week. They join CI once pinned extracts are mirrored to durable object storage. Frame-rate budgets stay local-only regardless (D-012).
+
+## D-018 GPU context loss recovery (2026-12-26)
+
+- **Found by test:** after a simulated context loss (`WEBGL_lose_context`), the map stayed blank grey while its status read "ready". MapLibre restored its own context with an empty canvas, and deck.gl's canvas could not be restored, because nothing called `preventDefault()` on its `webglcontextlost` event.
+- **Decision:**
+  - One capture-phase listener on the map container catches context loss from every canvas and calls `preventDefault()`.
+  - The map and overlay are then rebuilt from the current URL state, with exponential backoff (1 s, 2 s, 4 s, up to 5 attempts) in case the GPU is not back yet.
+  - deck.gl layer instances are re-created for each engine, because they hold GPU objects from the context that was lost.
+- **Guard:** `apps/web/e2e/resilience.spec.ts` loses every context, restores it, and requires the rebuilt view to match the original within a mean colour difference of 3. It failed at 51 before this change.
+
+## D-019 Adaptive quality without accuracy loss (2026-12-26)
+
+- **Decision:**
+  - Frame rate is sampled during each map movement. When the median of the last three movements falls under 40 FPS, the canvas pixel ratio steps down one tier (native, then 1.5, then 1), for MapLibre and deck.gl together. It steps back up above 55 FPS.
+  - Only sharpness changes. Geometry, data resolution and precision never do.
+  - The H3 layer is set to `highPrecision: true`, so every cell is drawn as its exact polygon. The default `auto` mode uses an instanced approximation, which trades accuracy for speed.
+- **Consequences:** on a 1x display, like this laptop's, adaptive quality has no lower tier to drop to, so its effect shows on high-DPI screens. The cost of `highPrecision` appears in the benchmarks.
+
+## D-020 Basemap fonts and sprites must be self-hosted (2026-12-26, open)
+
+- **Context:** basemap glyphs and sprites load from `protomaps.github.io`. A browser test failed with `net::ERR_NETWORK_CHANGED` while those requests were in flight, and in production, labels would vanish whenever that host is slow or down.
+- **Decision:** mirror the glyph ranges and sprites the styles actually use (Noto Sans Regular, Medium and Italic, plus the light and dark sprites) into `data/build/basemap-assets`, pinned by checksum like every other dataset, and serve them same-origin. Measure the download size first.
